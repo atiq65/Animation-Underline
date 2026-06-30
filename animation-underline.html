@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Animation-Underline</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        background: #050505;
+        height: 100vh;
+        font-family: "Montserrat", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        perspective: 1000px;
+      }
+      .ambient-glow {
+        position: absolute;
+        width: 320px;
+        height: 620px;
+        background: radial-gradient(
+          circle,
+          rgba(0, 150, 255, 0.15) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        filter: blur(50px);
+      }
+      .conteiner {
+        text-align: center;
+        z-index: 2;
+        transform-style: preserve-3d;
+        animation: float 6s ease-in-out infinite;
+      }
+      h1 {
+        font-size: 6rem;
+        color: white;
+        margin: 0;
+        text-transform: uppercase;
+        text-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+      }
+      .underline {
+        width: 0;
+        height: 8px;
+        background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+        margin: 20px auto;
+        border-radius: 5px;
+        animation: grow 2s ease-in-out forwards;
+        box-shadow: 0 0 15px #00d2ff;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotateX(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotateX(5deg);
+        }
+      }
+      @keyframes grow {
+        from {
+          width: 0;
+        }
+        to {
+          width: 500px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ambient-glow"></div>
+    <div class="conteiner">
+      <h1>Atiq On Rails</h1>
+      <div class="underline"></div>
+      <p style="color: #666; font-size: 1.2rem">NEXT GEN WEB EXPERIENCE</p>
+    </div>
+  </body>
+</html>
